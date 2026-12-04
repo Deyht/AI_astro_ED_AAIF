@@ -7,8 +7,8 @@
 
 import numpy as np
 
-nb_epochs = 50
-learn_rate = 0.1
+nb_epochs = 5000
+learn_rate = 0.005
 
 
 ######################### ##########################
@@ -28,6 +28,7 @@ output = np.zeros(out_dim)
 targ = np.zeros((nb_dat,out_dim))
 for i in range(0,nb_dat):
 	targ[i,int(raw_data[i,in_dim])] = 1.0
+
 
 
 input[:,:-1] -= np.mean(input[:,:-1], axis = 0)
@@ -50,7 +51,7 @@ weights = np.random.rand(in_dim+1,out_dim)*(0.02)-0.01
 for t in range(0,nb_epochs):
 
 	#Test performance of the model every few iterations
-	if (((t%1) == 0) or ( t == 1)):
+	if (((t%200) == 0) or ( t == 1)):
 		print("\nIteration :", t)
 		accu = 0.0
 	
@@ -65,7 +66,7 @@ for t in range(0,nb_epochs):
 				else:
 					output[i] = 0.0
 			
-			if(np.argmax(output) == np.argmax(targ[n])):
+			if(np.all(output == targ[n])):
 				accu += 1
 				
 		print ("  Accu %8.2f%%"%(accu/nb_dat*100.0))

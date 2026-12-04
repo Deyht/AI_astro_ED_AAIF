@@ -38,6 +38,7 @@ for i in range(0,nb_dat):
 	targ[i,int(raw_data[i,in_dim])] = 1.0
 
 
+
 input[:,:-1] -= np.mean(input[:,:-1], axis = 0)
 input[:,:-1] /= np.max(np.abs(input[:,:-1]), axis = 0)
 

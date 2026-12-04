@@ -5,7 +5,7 @@
 # (with no responsibility of the original author)
 
 # Reference to the author is a courtesy
-# Author : David Cornu => david.cornu@utinam.cnrs.fr
+# Author : David Cornu => david.cornu@obspm.fr
 
 
 

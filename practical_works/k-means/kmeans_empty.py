@@ -6,6 +6,7 @@
 
 import numpy as np
 
+
 # This Function returns a distance in ndim dimension
 # between two points (arguments are tables with all the dimensions) 
 def dist_f(dat, cent):
